@@ -1,0 +1,230 @@
+/* Custom Styles overriding or extending Tailwind */
+
+body {
+    background-color: #0a0a0a;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    /* Slightly wider for full page scroll */
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(229, 9, 20, 0.8);
+    /* Netflix Red on hover */
+}
+
+/* -- Horizontal Scrolling Row Sliders -- */
+.row-slider {
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.row-slider::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari and Opera hide scrollbar */
+}
+
+/* Row Cards (Adopting the Accordion Aesthetic but constrained to rows) */
+.row-card {
+    width: 200px;
+    /* Base resting width */
+    height: 350px;
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    /* transition width specifically so it acts like miniature accordions */
+    transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+    filter: brightness(0.6) grayscale(20%);
+    border-radius: 6px;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    /* very faint separation */
+}
+
+/* On hover, card expands width pushing the others gracefully aside */
+.row-card:hover {
+    width: 450px;
+    filter: brightness(1) grayscale(0%);
+    z-index: 10;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.7);
+}
+
+/* Specific context for search grid vs row slider */
+.grid .row-card {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 2/3;
+}
+
+.grid .row-card:hover {
+    width: 100% !important;
+    transform: scale(1.1);
+    z-index: 50;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
+}
+
+.row-card .poster-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s ease;
+}
+
+.row-card:hover .poster-img {
+    transform: scale(1.05);
+}
+
+/* Dark Gradient Overlay & Text (Exactly the same robust styling as before) */
+.row-unhovered-title {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.2) 80%);
+    transition: opacity 0.5s ease;
+    opacity: 1;
+}
+
+/* Fades completely out on hover */
+.row-card:hover .row-unhovered-title {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.1);
+}
+
+.row-unhovered-title h2 {
+    white-space: nowrap;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: white;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
+    padding: 0 1rem;
+
+    /* Rotate bottom to top for narrow resting state */
+    transform: rotate(-90deg);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+}
+
+/* Snap text to horizontal orientation purely during the fadeout */
+.row-card:hover .row-unhovered-title h2 {
+    transform: rotate(0deg);
+}
+
+/* -- UI State Transitions -- */
+.modal-open {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+.modal-open>div:last-child {
+    transform: scale(1) translateY(0) !important;
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInRight 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* -- Marquee Hero Poster Grid -- */
+.animate-marquee-up {
+    animation: marqueeUp 50s linear infinite;
+}
+
+.animate-marquee-down {
+    animation: marqueeDown 50s linear infinite;
+}
+
+@keyframes marqueeUp {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-50%);
+    }
+}
+
+@keyframes marqueeDown {
+    0% {
+        transform: translateY(-50%);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.hero-grid-poster {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    border-radius: 4px;
+    opacity: 0.6;
+    transition: opacity 0.5s ease;
+    cursor: default;
+}
+
+.hero-grid-poster:hover {
+    opacity: 0.8;
+}
+
+input:focus {
+    box-shadow: 0 0 0 1px #E50914;
+    /* Red focus ring */
+}
+
+/* Star Rating System internal animations */
+.hero-star-btn {
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.2s ease, filter 0.2s ease;
+}
+
+.hero-star-btn.animate-pop {
+    animation: starPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes starPop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.6);
+        color: #fbbf24;
+    }
+
+    100% {
+        transform: scale(1.3);
+    }
+}

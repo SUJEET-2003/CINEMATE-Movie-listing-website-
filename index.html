@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemate | Premium Movie Listings</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        netflix: {
+                            red: '#E50914',
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#141414',
+                            700: '#1f1f1f',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-dark-900 text-white font-sans min-h-screen overflow-hidden flex select-none">
+
+    <!-- Subtle Background Vertical Grid Lines -->
+    <div class="absolute inset-0 pointer-events-none flex justify-between px-48 opacity-[0.03] z-0">
+        <div class="w-px h-full bg-white"></div>
+        <div class="w-px h-full bg-white"></div>
+        <div class="w-px h-full bg-white"></div>
+        <div class="w-px h-full bg-white"></div>
+    </div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar"
+        class="fixed left-0 top-0 bottom-0 w-64 md:w-56 flex flex-col justify-start pt-12 pb-12 px-10 z-[100] md:z-[70] bg-dark-900 md:bg-transparent md:bg-gradient-to-r from-dark-900 via-dark-900/95 to-transparent pointer-events-none border-r border-white/5 transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+        <div class="flex flex-col gap-16 pointer-events-auto w-full">
+            <!-- Mobile close button inside sidebar -->
+            <button id="closeSidebarBtn"
+                class="md:hidden absolute top-4 right-4 text-gray-500 hover:text-white text-3xl p-2 cursor-pointer z-50">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Logo (Moved from top to here) -->
+            <div class="pointer-events-none w-full">
+                <h1 class="text-2xl font-black tracking-[0.2em] text-[#E50914] uppercase drop-shadow-lg">Cinemate</h1>
+            </div>
+
+            <!-- Navigation -->
+            <nav id="sideNav" class="flex flex-col gap-8">
+                <a href="#" id="navHome" data-query="home"
+                    class="nav-item nav-active text-white text-[10px] uppercase tracking-[0.2em] font-bold relative before:absolute before:-left-10 before:top-1/2 before:-translate-y-1/2 before:h-1 before:w-1 before:bg-netflix-red before:rounded-full transition-colors">Home</a>
+                <a href="#" id="navTvShows" data-query="tv"
+                    class="nav-item text-gray-500 hover:text-white text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors relative before:absolute before:-left-10 before:top-1/2 before:-translate-y-1/2 before:h-1 before:w-1 before:bg-transparent before:rounded-full hover:before:bg-gray-700">TV
+                    Shows</a>
+                <a href="#" id="navMovies" data-query="movies"
+                    class="nav-item text-gray-500 hover:text-white text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors relative before:absolute before:-left-10 before:top-1/2 before:-translate-y-1/2 before:h-1 before:w-1 before:bg-transparent before:rounded-full hover:before:bg-gray-700">Movies</a>
+                <a href="#" id="navAnime" data-query="anime"
+                    class="nav-item text-gray-500 hover:text-white text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors relative before:absolute before:-left-10 before:top-1/2 before:-translate-y-1/2 before:h-1 before:w-1 before:bg-transparent before:rounded-full hover:before:bg-gray-700">Anime</a>
+                <a href="#" id="navUpcoming" data-query="upcoming"
+                    class="nav-item text-gray-500 hover:text-white text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors relative before:absolute before:-left-10 before:top-1/2 before:-translate-y-1/2 before:h-1 before:w-1 before:bg-transparent before:rounded-full hover:before:bg-gray-700">Upcoming</a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Top Hotbar -->
+    <header id="topHotbar"
+        class="fixed top-0 left-0 md:left-56 right-0 h-auto md:h-24 flex flex-col md:flex-row items-center justify-between px-6 md:px-16 py-4 md:py-0 z-50 transition-all duration-300 bg-dark-900/95 md:bg-transparent backdrop-blur-md md:backdrop-blur-none border-b border-white/10 md:border-transparent gap-4 md:gap-0 mt-0">
+
+        <div class="w-full flex md:hidden items-center justify-between pointer-events-auto">
+            <h1
+                class="text-netflix-red font-black text-2xl tracking-[0.2em] font-['Arial_Black',sans-serif] drop-shadow-md uppercase">
+                Cinemate</h1>
+            <button id="hamburgerBtn"
+                class="text-white text-3xl p-2 hover:text-netflix-red transition-colors cursor-pointer">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Left: Search Bar -->
+        <div
+            class="w-full md:flex-1 flex justify-center md:justify-start pointer-events-auto order-3 md:order-1 pt-2 md:pt-0 border-t border-gray-800 md:border-transparent">
+            <div class="relative flex items-center group w-full max-w-sm xl:max-w-md">
+                <i
+                    class="fas fa-search absolute left-5 text-sm z-10 text-gray-500 group-focus-within:text-netflix-red transition-colors"></i>
+                <input type="text" id="searchInput" placeholder="Search movies, tv shows..."
+                    class="bg-dark-800/70 backdrop-blur-md border border-gray-700/50 rounded-full py-3.5 pl-12 pr-6 text-xs w-full focus:outline-none focus:border-netflix-red focus:shadow-[0_0_20px_rgba(229,9,20,0.5)] transition-all text-white placeholder-gray-400 font-medium tracking-widest shadow-xl">
+            </div>
+        </div>
+
+        <!-- Middle Spacer -->
+        <div class="flex-1 hidden md:block"></div>
+
+        <!-- Right: Global Filters -->
+        <div
+            class="w-full md:flex-1 flex justify-center md:justify-end items-center gap-4 pointer-events-auto order-2 md:order-3">
+            <div class="relative group">
+                <i
+                    class="fas fa-filter absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-[10px] pointer-events-none transition-colors group-hover:text-netflix-red z-10"></i>
+                <select id="genreFilter"
+                    class="appearance-none bg-dark-800/60 backdrop-blur-md border border-gray-700/50 hover:border-gray-500 rounded-full py-3 pl-10 pr-10 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-300 focus:outline-none focus:border-netflix-red focus:shadow-[0_0_15px_rgba(229,9,20,0.3)] transition-all cursor-pointer">
+                    <option value="" class="bg-dark-900">All Genres</option>
+                    <option value="28" class="bg-dark-900">Action</option>
+                    <option value="12" class="bg-dark-900">Adventure</option>
+                    <option value="16" class="bg-dark-900">Animation</option>
+                    <option value="35" class="bg-dark-900">Comedy</option>
+                    <option value="80" class="bg-dark-900">Crime</option>
+                    <option value="99" class="bg-dark-900">Documentary</option>
+                    <option value="18" class="bg-dark-900">Drama</option>
+                    <option value="10751" class="bg-dark-900">Family</option>
+                    <option value="14" class="bg-dark-900">Fantasy</option>
+                    <option value="36" class="bg-dark-900">History</option>
+                    <option value="27" class="bg-dark-900">Horror</option>
+                    <option value="10402" class="bg-dark-900">Music</option>
+                    <option value="9648" class="bg-dark-900">Mystery</option>
+                    <option value="10749" class="bg-dark-900">Romance</option>
+                    <option value="878" class="bg-dark-900">Sci-Fi</option>
+                    <option value="53" class="bg-dark-900">Thriller</option>
+                    <option value="10752" class="bg-dark-900">War</option>
+                    <option value="37" class="bg-dark-900">Western</option>
+                </select>
+                <i
+                    class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-[10px] pointer-events-none z-10"></i>
+            </div>
+
+            <div class="relative group">
+                <i
+                    class="fas fa-calendar absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-[10px] pointer-events-none transition-colors group-hover:text-netflix-red z-10"></i>
+                <select id="yearFilter"
+                    class="appearance-none bg-dark-800/60 backdrop-blur-md border border-gray-700/50 hover:border-gray-500 rounded-full py-3 pl-10 pr-10 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-300 focus:outline-none focus:border-netflix-red focus:shadow-[0_0_15px_rgba(229,9,20,0.3)] transition-all cursor-pointer">
+                    <option value="" class="bg-dark-900">All Years</option>
+                    <option value="2024" class="bg-dark-900">2024</option>
+                    <option value="2023" class="bg-dark-900">2023</option>
+                    <option value="2022" class="bg-dark-900">2022</option>
+                    <option value="2021" class="bg-dark-900">2021</option>
+                    <option value="2020" class="bg-dark-900">2020</option>
+                    <option value="2010s" class="bg-dark-900">2010s</option>
+                    <option value="2000s" class="bg-dark-900">2000s</option>
+                    <option value="1990s" class="bg-dark-900">1990s</option>
+                    <option value="1980s" class="bg-dark-900">1980s</option>
+                </select>
+                <i
+                    class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-[10px] pointer-events-none z-10"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="mainScrollView"
+        class="ml-0 md:ml-56 w-full md:w-[calc(100%-14rem)] h-screen overflow-y-auto overflow-x-hidden custom-scrollbar pb-24 relative z-10 transition-all duration-700 ease-in-out scroll-smooth">
+
+        <!-- Search Results Grid (Hidden by Default) -->
+        <div id="searchResultsView" class="hidden flex-col gap-8 pt-48 md:pt-32 px-4 md:px-12 pb-24 relative">
+
+            <div class="sticky top-48 md:top-28 left-0 z-[50] w-0 h-0">
+                <button id="closeSearchBtn"
+                    class="absolute left-0 top-0 w-12 h-12 rounded-full bg-black/40 hover:bg-black/90 backdrop-blur-md border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer group shadow-2xl hover:scale-105">
+                    <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <h2 id="searchResultsTitle"
+                class="text-white text-xl tracking-[0.3em] uppercase font-bold text-center mb-8 border-b border-white/10 pb-4 inline-block mx-auto">
+                Search Results</h2>
+            <div id="searchGrid"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-8">
+                <!-- Search cards injected here natively -->
+            </div>
+        </div>
+
+        <!-- NEW: Marquee Dashboard Hero Layout -->
+        <div id="homeHeroSection"
+            class="hidden flex-col items-center justify-center px-4 md:px-12 pt-48 md:pt-32 pb-8 gap-8 relative w-full min-h-[85vh] overflow-hidden">
+
+            <!-- Background Grid Pane: Pinterest/Stream masonry style -->
+            <div
+                class="absolute inset-0 w-full h-[120vh] -mt-24 overflow-hidden flex gap-3 pr-0 md:pr-4 opacity-[0.25] z-0 pointer-events-none">
+
+                <!-- Dark fade overlays to mask top & bot of the scrolling -->
+                <div
+                    class="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-dark-900 via-dark-900/80 to-transparent z-10">
+                </div>
+                <div
+                    class="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-dark-900 via-dark-900/80 to-transparent z-10">
+                </div>
+
+                <!-- Dark gradient on the left side to help text pop on desktop -->
+                <div
+                    class="absolute inset-y-0 left-0 w-[80%] xl:w-[60%] bg-gradient-to-r from-dark-900 via-dark-900/80 to-transparent z-10 hidden xl:block">
+                </div>
+                <!-- Optional light center fade to keep things neat -->
+                <div class="absolute inset-0 bg-dark-900/40 z-10 xl:hidden"></div>
+
+                <div id="heroGridCol1"
+                    class="flex flex-col gap-3 flex-1 animate-marquee-up hover:animation-play-state-paused">
+                </div>
+                <div id="heroGridCol2"
+                    class="flex flex-col gap-3 flex-1 animate-marquee-down hover:animation-play-state-paused">
+                </div>
+                <div id="heroGridCol3"
+                    class="flex flex-col gap-3 flex-1 animate-marquee-up hover:animation-play-state-paused">
+                </div>
+                <!-- Additional columns for full desktop width without stretching posters horribly -->
+                <div id="heroGridCol4"
+                    class="flex flex-col gap-3 flex-1 animate-marquee-down hover:animation-play-state-paused hidden sm:flex">
+                </div>
+                <div id="heroGridCol5"
+                    class="flex flex-col gap-3 flex-1 animate-marquee-up hover:animation-play-state-paused hidden lg:flex">
+                </div>
+                <div id="heroGridCol6"
+                    class="flex flex-col gap-3 flex-1 animate-marquee-down hover:animation-play-state-paused hidden xl:flex">
+                </div>
+            </div>
+
+            <!-- Left Typography Pane -->
+            <div
+                class="w-full xl:w-[50%] flex flex-col items-start gap-5 py-8 relative z-20 xl:mr-auto xl:pr-16 -mt-4 xl:-mt-8">
+                <span class="text-[10px] tracking-[0.4em] text-gray-500 font-bold uppercase animate-fade-in"
+                    style="animation-delay: 0.1s;">TRENDING NOW</span>
+
+                <h1 class="text-5xl lg:text-7xl font-black text-white leading-tight tracking-tight drop-shadow-2xl animate-fade-in text-balance"
+                    style="animation-delay: 0.3s;">
+                    Discover <br>movies, <br>TV shows <br><span class="text-netflix-red">and more.</span>
+                </h1>
+
+                <p class="text-gray-400 max-w-sm text-sm leading-relaxed mt-2 animate-fade-in"
+                    style="animation-delay: 0.5s;">
+                    Your ultimate guide to cinema. Discover trending titles, read descriptions, and share your ratings
+                    with the community.
+                </p>
+
+                <div class="flex flex-wrap gap-4 mt-8 animate-fade-in" style="animation-delay: 0.7s;">
+                    <button
+                        class="bg-netflix-red text-[#141414] font-black tracking-[0.2em] text-[10px] px-8 py-4 rounded hover:bg-red-600 transition-all shadow-[0_0_20px_rgba(229,9,20,0.5)] flex items-center justify-center gap-3 active:scale-95 duration-200 whitespace-nowrap"
+                        onclick="document.getElementById('rowsContainer').scrollIntoView({behavior: 'smooth'})">
+                        WATCH TRAILERS <i class="fas fa-play ml-1"></i>
+                    </button>
+                    <button
+                        class="bg-transparent border border-white/20 text-white font-bold uppercase tracking-[0.2em] text-[10px] px-8 py-4 rounded hover:bg-white/5 hover:border-white/50 transition-colors flex items-center justify-center gap-3 group active:scale-95 duration-200 whitespace-nowrap"
+                        onclick="document.getElementById('rowsContainer').scrollIntoView({behavior: 'smooth'})">
+                        Explore <i
+                            class="fas fa-compass text-gray-400 group-hover:text-netflix-red transition-colors ml-1"></i>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Scroll Down Indicator (Desktop Only) -->
+            <div class="absolute right-12 bottom-12 z-40 hidden xl:flex flex-col items-center justify-center gap-4 cursor-pointer opacity-80 hover:opacity-100 transition-opacity drop-shadow-[0_0_15px_rgba(0,0,0,1)] group"
+                onclick="document.getElementById('rowsContainer').scrollIntoView({behavior: 'smooth'})">
+                <span
+                    class="text-[11px] font-black tracking-[0.4em] uppercase text-white [writing-mode:vertical-rl] group-hover:text-netflix-red transition-colors drop-shadow-lg">Scroll</span>
+                <i
+                    class="fas fa-chevron-down text-netflix-red text-2xl animate-bounce group-hover:translate-y-2 transition-transform duration-300 drop-shadow-[0_0_10px_rgba(229,9,20,0.5)]"></i>
+            </div>
+        </div>
+
+        <!-- Dynamic Rows Container -->
+        <div id="rowsContainer" class="flex flex-col gap-16 pt-8 pb-24 ml-4 md:ml-8 mt-12 md:mt-0">
+            <!-- Rows injected via JS (Top Rated, Latest, Upcoming, etc) -->
+        </div>
+    </main>
+
+    <!-- FULL PAGE HERO VIEW constrained to main content pane -->
+    <div id="heroView"
+        class="fixed top-0 bottom-0 left-0 md:left-56 right-0 z-40 bg-dark-900 overflow-y-auto overflow-x-hidden opacity-0 pointer-events-none transition-all duration-700 custom-scrollbar transform translate-y-full">
+
+        <div class="sticky top-[180px] md:top-[110px] left-4 md:left-8 z-[90] w-0 h-0">
+            <button id="backBtn"
+                class="absolute left-0 top-0 w-12 h-12 rounded-full bg-black/40 hover:bg-black/90 backdrop-blur-md border border-white/20 flex items-center justify-center text-white transition-all cursor-pointer group shadow-2xl hover:scale-105">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+            </button>
+        </div>
+        <!-- Hero Banner (Upper Portion) -->
+        <div class="relative w-full h-[85vh] shrink-0 overflow-hidden">
+            <img id="heroPoster" src=""
+                class="absolute inset-0 w-full h-full object-cover object-top scale-105 transition-transform duration-[1.5s] ease-out">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-dark-900 via-dark-900/30 to-transparent"></div>
+            <div
+                class="absolute bottom-0 left-0 w-full p-12 md:p-24 flex flex-col items-start justify-end gap-6 md:gap-8 z-10">
+                <div class="flex flex-col md:flex-row items-start md:items-end gap-2 md:gap-6">
+                    <h1 id="heroTitle"
+                        class="text-6xl md:text-8xl font-black text-white uppercase tracking-widest drop-shadow-[0_10px_30px_rgba(0,0,0,0.8)] leading-none text-balance max-w-5xl">
+                    </h1>
+                    <span id="heroYear"
+                        class="text-2xl md:text-4xl font-bold text-gray-300 mb-1 tracking-[0.2em] drop-shadow-xl border-l-[3px] border-netflix-red pl-4"></span>
+                </div>
+                <div class="flex items-center gap-5 mt-4">
+                    <button id="heroWatchBtn"
+                        class="flex items-center gap-3 px-8 py-4 rounded-full border border-white/60 text-white hover:bg-white hover:text-black font-bold uppercase tracking-[0.3em] text-[10px] transition-all duration-300 backdrop-blur-sm bg-white/5 shadow-2xl">
+                        <i class="fas fa-play"></i> Watch Trailer
+                    </button>
+                    <button id="heroScrollRateBtn"
+                        class="flex items-center gap-3 px-8 py-4 rounded-full border border-gray-500/80 text-gray-300 hover:border-white hover:text-white font-bold uppercase tracking-[0.3em] text-[10px] transition-all duration-300 backdrop-blur-sm bg-black/20 shadow-2xl">
+                        <i class="fas fa-star text-white group-hover:text-yellow-500"></i> Rate Selection
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="w-full max-w-[1400px] mx-auto px-12 md:px-24 py-16 relative z-10 bg-dark-900 min-h-[50vh]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                <!-- Main Content: Description & Cast -->
+                <div class="col-span-1 lg:col-span-8 flex flex-col gap-16">
+                    <div class="animate-on-scroll opacity-0 translate-y-8 transition-all duration-700">
+                        <h3
+                            class="text-[10px] font-bold tracking-[0.5em] text-gray-500 w-full border-b border-gray-800 pb-4 mb-8 uppercase">
+                            Synopsis</h3>
+                        <p id="heroDesc" class="text-xl md:text-2xl text-gray-300 leading-relaxed font-light"></p>
+                    </div>
+                    <div class="animate-on-scroll opacity-0 translate-y-8 transition-all duration-700 delay-100">
+                        <h3
+                            class="text-[10px] font-bold tracking-[0.5em] text-gray-500 w-full border-b border-gray-800 pb-4 mb-8 uppercase">
+                            Top Cast</h3>
+                        <p id="heroCast" class="text-lg text-white font-medium tracking-wide"></p>
+                    </div>
+                </div>
+                <!-- Sidebar Content: Rating & Genres -->
+                <div class="col-span-1 lg:col-span-4 flex flex-col gap-12">
+                    <div id="ratingSection"
+                        class="bg-dark-800/40 rounded-3xl p-10 border border-gray-800/40 shadow-2xl animate-on-scroll opacity-0 translate-y-8 transition-all duration-700 delay-200">
+                        <h3
+                            class="text-[10px] font-bold tracking-[0.3em] text-gray-500 uppercase mb-8 flex items-center gap-2">
+                            Global Score
+                        </h3>
+                        <div class="flex items-baseline gap-3 mb-10">
+                            <span id="heroRating"
+                                class="text-6xl font-black text-white tracking-tighter drop-shadow-md"></span>
+                            <span class="text-3xl text-yellow-500"><i class="fas fa-star drop-shadow-md"></i></span>
+                            <span id="heroVotes"
+                                class="text-xs text-gray-500 ml-2 uppercase tracking-[0.2em] font-medium"></span>
+                        </div>
+                        <h4
+                            class="text-[10px] font-bold tracking-[0.4em] text-gray-400 uppercase mb-4 border-t border-gray-800/50 pt-8">
+                            Your Rating</h4>
+                        <div class="rating-stars flex gap-3" id="heroInteractiveStars"></div>
+                    </div>
+                    <div class="animate-on-scroll opacity-0 translate-y-8 transition-all duration-700 delay-300">
+                        <h3 class="text-[10px] font-bold tracking-[0.4em] text-gray-500 uppercase mb-6">Genres / Info
+                        </h3>
+                        <div id="heroGenres"
+                            class="flex flex-wrap gap-3 font-medium tracking-widest text-white uppercase text-xs">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations / More Like This -->
+            <div class="w-full mt-24 animate-on-scroll opacity-0 translate-y-8 transition-all duration-700 delay-500">
+                <h3
+                    class="text-[10px] font-bold tracking-[0.4em] text-gray-500 w-full border-b border-gray-800 pb-4 mb-8 uppercase">
+                    More Like This</h3>
+                <div class="relative w-full px-2 group/related">
+                    <button
+                        class="slider-arrow left-arrow absolute left-2 top-1/2 -translate-y-1/2 z-20 h-full w-12 bg-black/60 backdrop-blur-sm text-white opacity-0 group-hover/related:opacity-100 transition-opacity hover:bg-black/90 hover:text-netflix-red rounded flex items-center justify-center text-xl cursor-pointer"
+                        onclick="document.getElementById('heroRelatedSlider').scrollLeft -= 800">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div id="heroRelatedSlider"
+                        class="row-slider flex gap-[2px] overflow-x-auto overflow-y-hidden h-[350px] scroll-smooth hide-scrollbar w-full pb-8">
+                    </div>
+                    <button
+                        class="slider-arrow right-arrow absolute right-2 top-1/2 -translate-y-1/2 z-20 h-full w-12 bg-black/60 backdrop-blur-sm text-white opacity-0 group-hover/related:opacity-100 transition-opacity hover:bg-black/90 hover:text-netflix-red rounded flex items-center justify-center text-xl cursor-pointer"
+                        onclick="document.getElementById('heroRelatedSlider').scrollLeft += 800">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Trailer Modal -->
+    <div id="trailerModal"
+        class="fixed inset-0 z-[100] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-500">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-3xl trailer-backdrop transition-opacity"></div>
+        <div
+            class="relative w-full max-w-6xl aspect-video bg-black rounded-lg overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.8)] scale-95 transition-transform duration-500 border border-gray-800/50 flex items-center justify-center text-4xl font-black text-gray-800">
+            <button id="closeTrailerBtn"
+                class="absolute top-6 right-6 z-20 w-12 h-12 bg-black/40 hover:bg-black/80 rounded-full text-white transition-all flex items-center justify-center text-2xl drop-shadow-md border border-white/10 hover:border-white">
+                <i class="fas fa-times"></i>
+            </button>
+            <video id="trailerVideo" class="w-full h-full object-cover" controls>
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
